@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TapEle - The Modern Restaurant OS</title>
+    <meta name="description" content="The heavy-lifting restaurant management platform. Zero hardware, UPI payments, and robust kitchen management.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans for ultra-modern look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Brand Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            // Modern Violet Palette
+                            primary: '#7c3aed', // Violet 600
+                            primaryDark: '#6d28d9', // Violet 700
+                            primaryLight: '#a78bfa', // Violet 400
+                            
+                            // Fresh Mint Accent (High Energy)
+                            accent: '#14b8a6', // Teal 500
+                            accentDark: '#0f766e',
+                            
+                            // Neutral Surfaces
+                            dark: '#0f172a', // Slate 900
+                            surface: '#f8fafc', // Slate 50
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'glow': '0 0 20px rgba(124, 58, 237, 0.3)',
+                        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        
+        /* Modern Gradient Text */
+        .text-gradient {
+            background: linear-gradient(135deg, #7c3aed 0%, #2dd4bf 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Modern Glassmorphism */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .floating-ui {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-600 bg-white antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-lg border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-1 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 text-brand-primary">
+                        <!-- Custom SVG: Modern Serving Cloche (Food Dome) -->
+                        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
+                            <!-- Dome -->
+                            <path d="M10 70 Q 50 10, 90 70" />
+                            <!-- Handle on top -->
+                            <circle cx="50" cy="25" r="8" fill="currentColor" stroke="none" />
+                            <!-- Base Line -->
+                            <line x1="10" y1="70" x2="90" y2="70" />
+                            <!-- Steam lines (optional for dynamic feel) -->
+                            <path d="M30 85 Q 40 95, 50 85 T 70 85" stroke-width="4" stroke-opacity="0.5" />
+                        </svg>
+                    </div>
+                    <span class="font-extrabold text-2xl text-slate-900 tracking-tight">Tap<span class="text-brand-primary">Ele</span></span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#features" class="text-slate-600 hover:text-brand-primary font-medium transition">Features</a>
+                    <a href="#modules" class="text-slate-600 hover:text-brand-primary font-medium transition">Modules</a>
+                    <a href="#pricing" class="text-slate-600 hover:text-brand-primary font-medium transition">Pricing</a>
+                    <a href="#" class="text-slate-900 font-bold hover:text-brand-primary transition">Login</a>
+                    <a href="#pricing" class="bg-brand-dark text-white px-5 py-2.5 rounded-lg font-bold transition hover:bg-brand-primary hover:shadow-glow">
+                        Get Started
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-slate-900 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-24 overflow-hidden">
+        <!-- Abstract Gradient Blobs -->
+        <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-brand-primaryLight rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob"></div>
+        <div class="absolute top-0 right-80 w-[600px] h-[600px] bg-brand-accent rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob animation-delay-2000"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Text Content -->
+                <div>
+                    <h1 class="text-5xl lg:text-7xl font-extrabold text-slate-900 leading-[1.1] mb-6">
+                        The Restaurant OS for the <span class="text-gradient">Modern Era.</span>
+                    </h1>
+                    <p class="text-lg text-slate-500 mb-8 max-w-lg leading-relaxed">
+                        Say goodbye to bulky POS machines. Manage tables visually, prioritize kitchen orders, and accept UPI payments directly—all from your smartphone.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#pricing" class="px-8 py-4 bg-brand-primary hover:bg-brand-primaryDark text-white font-bold rounded-xl shadow-glow transition transform hover:-translate-y-1 text-center">
+                            Start for ₹199
+                        </a>
+                        <a href="#demo" class="px-8 py-4 bg-white border border-slate-200 text-slate-700 font-bold rounded-xl hover:border-brand-primary hover:text-brand-primary transition text-center flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-play text-xs"></i> View Demo
+                        </a>
+                    </div>
+                    <div class="mt-8 flex items-center gap-4 text-sm text-slate-400 font-medium">
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-check text-brand-accent"></i> No App Download</span>
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-check text-brand-accent"></i> Instant Setup</span>
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-check text-brand-accent"></i> Cancel Anytime</span>
+                    </div>
+                </div>
+
+                <!-- Hero Visual (Glassmorphism Dashboard) -->
+                <div class="relative floating-ui">
+                    <!-- Main Card -->
+                    <div class="glass-panel p-2 rounded-2xl shadow-2xl border border-slate-200 bg-white/50">
+                        <div class="bg-white rounded-xl overflow-hidden border border-slate-100">
+                            <!-- App Header -->
+                            <div class="bg-slate-50 border-b p-4 flex justify-between items-center">
+                                <div class="font-bold text-slate-700">Floor 1 • Live Service</div>
+                                <div class="flex gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                                    <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                                </div>
+                            </div>
+                            <!-- App Body (Filled Floor Plan) -->
+                            <div class="p-6 h-[400px] bg-slate-50 relative">
+                                <!-- Table 1: Round (Top Left) -->
+                                <div class="absolute top-6 left-6 w-24 h-24 bg-white rounded-full border-2 border-brand-primary border-dashed flex items-center justify-center shadow-sm">
+                                    <div class="text-center">
+                                        <div class="font-bold text-brand-primary">T-01</div>
+                                        <div class="text-[10px] text-slate-400">Empty</div>
+                                    </div>
+                                </div>
+
+                                <!-- Table 2: Square (Top Right) - Occupied -->
+                                <div class="absolute top-6 right-6 w-24 h-24 bg-green-50 rounded-xl border-2 border-green-500 flex items-center justify-center shadow-sm">
+                                    <div class="text-center">
+                                        <div class="font-bold text-green-700">T-02</div>
+                                        <div class="text-[10px] text-green-600 font-bold">Eating</div>
+                                        <div class="text-[10px] text-slate-400">22 mins</div>
+                                    </div>
+                                </div>
+
+                                <!-- Table 3: Rectangle (Center) - Waiting -->
+                                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-20 bg-white rounded-lg border-2 border-slate-300 flex items-center justify-center shadow-sm">
+                                    <div class="text-center flex items-center gap-2">
+                                        <div class="font-bold text-slate-700">T-03</div>
+                                        <div class="bg-brand-accent text-white text-[10px] px-2 py-0.5 rounded-full">Reserved</div>
+                                    </div>
+                                </div>
+
+                                <!-- Table 4: Round (Bottom Left) -->
+                                <div class="absolute bottom-6 left-6 w-20 h-20 bg-white rounded-full border-2 border-slate-300 flex items-center justify-center shadow-sm">
+                                    <span class="text-xs text-slate-400">T-04</span>
+                                </div>
+
+                                <!-- Table 5 (Active Alert) -->
+                                <div class="absolute bottom-6 right-20 w-32 h-24 bg-brand-primary text-white rounded-xl shadow-lg shadow-indigo-200 flex flex-col items-center justify-center animate-pulse">
+                                    <div class="font-bold text-lg">T-05</div>
+                                    <div class="text-xs text-indigo-200">Processing...</div>
+                                    <!-- Notification Badge -->
+                                    <div class="absolute -top-3 -right-3 w-8 h-8 bg-brand-accent rounded-full flex items-center justify-center border-4 border-white text-white font-bold text-xs">
+                                        NEW
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Floating Sales Widget -->
+                    <div class="absolute -bottom-10 -left-10 bg-white p-4 rounded-xl shadow-xl border border-slate-100 flex items-center gap-4 animate-bounce" style="animation-duration: 3s;">
+                        <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+                            <i class="fa-solid fa-indian-rupee-sign"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400 font-bold uppercase">Today's Sales</div>
+                            <div class="text-xl font-extrabold text-slate-800">₹12,450</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Features Grid -->
+    <section id="features" class="py-24 bg-brand-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-brand-primary font-bold text-sm tracking-widest uppercase mb-3">Core Modules</h2>
+                <h3 class="text-3xl lg:text-4xl font-extrabold text-slate-900">Everything a modern kitchen needs.</h3>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-card hover:shadow-xl transition duration-300 group">
+                    <div class="w-12 h-12 bg-indigo-50 rounded-lg flex items-center justify-center text-brand-primary text-xl mb-6 group-hover:bg-brand-primary group-hover:text-white transition">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Visual Table Builder</h4>
+                    <p class="text-slate-500 leading-relaxed">
+                        Drag, drop, and rotate tables to match your exact floor plan. Merge tables for big families. See who is waiting and who is eating instantly.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-card hover:shadow-xl transition duration-300 group">
+                    <div class="w-12 h-12 bg-teal-50 rounded-lg flex items-center justify-center text-brand-accent text-xl mb-6 group-hover:bg-brand-accent group-hover:text-white transition">
+                        <i class="fa-solid fa-mobile-screen"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Zero-App Ordering</h4>
+                    <p class="text-slate-500 leading-relaxed">
+                        Customers scan QR codes to open a web menu. No app installs. Supports English, Hindi, and local languages automatically.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-card hover:shadow-xl transition duration-300 group">
+                    <div class="w-12 h-12 bg-orange-50 rounded-lg flex items-center justify-center text-orange-500 text-xl mb-6 group-hover:bg-orange-500 group-hover:text-white transition">
+                        <i class="fa-solid fa-kitchen-set"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Smart KDS Screen</h4>
+                    <p class="text-slate-500 leading-relaxed">
+                        Aggregates items (e.g. "5 Total Naans"). Prioritizes orders by time. One-tap "Ready" notification sends alerts to waiters.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expanded Features (Bento Grid) -->
+    <section id="modules" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-brand-primary font-bold text-sm tracking-widest uppercase mb-3">Power Features</h2>
+                <h3 class="text-3xl lg:text-4xl font-extrabold text-slate-900">It's the little things that save time.</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 auto-rows-[minmax(180px, auto)]">
+                
+                <!-- Large Item: WhatsApp Integration -->
+                <div class="md:col-span-2 row-span-2 bg-green-50 p-8 rounded-2xl border border-green-100 flex flex-col justify-between hover:shadow-lg transition">
+                    <div>
+                        <div class="w-10 h-10 bg-green-500 text-white rounded-full flex items-center justify-center mb-4">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 mb-2">Daily WhatsApp Reports</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            You don't need to log in. Get a summary every night at 11 PM: Total Sales, Top Selling Item, and Cancelled Orders directly on your personal WhatsApp.
+                        </p>
+                    </div>
+                    <div class="mt-6 bg-white p-3 rounded-lg shadow-sm border border-slate-100 text-xs text-slate-500 font-mono">
+                        <p class="font-bold text-slate-800">TapEle Bot:</p>
+                        <p>Boss, today's sales: ₹14,500 📈</p>
+                        <p>Top Item: Butter Chicken</p>
+                    </div>
+                </div>
+
+                <!-- Medium Item: Reservations -->
+                <div class="md:col-span-2 bg-purple-50 p-6 rounded-2xl border border-purple-100 hover:shadow-md transition">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2">Table Reservations</h4>
+                            <p class="text-slate-500 text-sm">Customers can book tables in advance. You get notified instantly and the table is marked "Reserved" on your map.</p>
+                        </div>
+                        <div class="text-purple-500 bg-white p-2 rounded-lg shadow-sm">
+                            <i class="fa-solid fa-calendar-check text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Small Item: Stock Toggle -->
+                <div class="md:col-span-1 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-brand-primary transition">
+                    <div class="text-red-500 text-2xl mb-3"><i class="fa-solid fa-toggle-off"></i></div>
+                    <h4 class="font-bold text-slate-900">Instant Stock Toggle</h4>
+                    <p class="text-xs text-slate-500 mt-2">Ran out of Paneer? Turn it off in 1 tap.</p>
+                </div>
+
+                <!-- Small Item: Happy Hour -->
+                <div class="md:col-span-1 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-brand-primary transition">
+                    <div class="text-brand-accent text-2xl mb-3"><i class="fa-solid fa-clock"></i></div>
+                    <h4 class="font-bold text-slate-900">Dynamic Pricing</h4>
+                    <p class="text-xs text-slate-500 mt-2">Auto-discount items during slow hours.</p>
+                </div>
+
+                <!-- Medium Item: Waiter Module -->
+                <div class="md:col-span-2 bg-brand-dark text-white p-6 rounded-2xl flex items-center justify-between hover:shadow-glow transition">
+                    <div>
+                        <h4 class="text-lg font-bold mb-2">Waiter App Module</h4>
+                        <p class="text-slate-400 text-sm max-w-xs">Phone vibrates when food is ready. Take manual orders for customers without smartphones.</p>
+                    </div>
+                    <div class="text-brand-primary text-4xl opacity-50">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                </div>
+
+                <!-- Medium Item: Split Bill -->
+                <div class="md:col-span-2 bg-blue-50 p-6 rounded-2xl border border-blue-100 hover:shadow-md transition">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2">Split the Bill</h4>
+                            <p class="text-slate-500 text-sm">Young crowd? Let them select "Pay for My Items" individually via UPI.</p>
+                        </div>
+                        <div class="text-blue-500 bg-white p-2 rounded-lg shadow-sm">
+                            <i class="fa-solid fa-calculator text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-24 bg-brand-dark text-white relative overflow-hidden">
+        <!-- Grid Pattern Overlay -->
+        <div class="absolute inset-0 opacity-5" style="background-image: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 40px 40px;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-brand-accent font-bold tracking-widest uppercase text-sm mb-3">Feature-Based Pricing</h2>
+                <h3 class="text-4xl font-extrabold">Pay for what you use.</h3>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto items-center">
+                
+                <!-- Plan 1: Essential -->
+                <div class="bg-slate-800/50 backdrop-blur p-8 rounded-2xl border border-slate-700 hover:border-slate-500 transition">
+                    <h4 class="text-xl font-bold mb-2">Essential</h4>
+                    <div class="text-slate-400 text-sm mb-6">Menu & Payments</div>
+                    <div class="flex items-baseline mb-6">
+                        <span class="text-4xl font-extrabold">₹199</span>
+                        <span class="text-slate-400 ml-2">/mo</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-slate-300 text-sm">
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-brand-primaryLight"></i> Digital Menu</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-brand-primaryLight"></i> Unlimited QR Orders</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-brand-primaryLight"></i> Direct UPI Links</li>
+                        <li class="flex gap-3 text-slate-500"><i class="fa-solid fa-xmark"></i> No Visual Tables</li>
+                    </ul>
+                    <a href="#" class="block w-full py-3 rounded-lg border border-slate-600 text-center font-semibold hover:bg-white hover:text-brand-dark transition">Choose Essential</a>
+                </div>
+
+                <!-- Plan 2: Professional (Featured) -->
+                <div class="bg-brand-primary p-8 rounded-2xl border-2 border-brand-primaryLight shadow-2xl relative transform scale-105 z-10">
+                    <div class="absolute top-0 right-0 bg-brand-accent text-brand-dark text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-lg uppercase tracking-wider">Most Popular</div>
+                    <h4 class="text-xl font-bold mb-2 text-white">Professional</h4>
+                    <div class="text-indigo-200 text-sm mb-6">Operations & Kitchen</div>
+                    <div class="flex items-baseline mb-6">
+                        <span class="text-5xl font-extrabold text-white">₹499</span>
+                        <span class="text-indigo-200 ml-2">/mo</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-white text-sm">
+                        <li class="flex gap-3"><i class="fa-solid fa-circle-check text-brand-accent"></i> <b>Visual Table Layout</b></li>
+                        <li class="flex gap-3"><i class="fa-solid fa-circle-check text-brand-accent"></i> <b>Kitchen Display System</b></li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-indigo-300"></i> Waiter Calling</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-indigo-300"></i> Stock Toggle</li>
+                    </ul>
+                    <a href="#" class="block w-full py-4 rounded-xl bg-white text-brand-primary font-bold text-center hover:bg-slate-50 transition shadow-lg">Start Free Trial</a>
+                </div>
+
+                <!-- Plan 3: Ultimate -->
+                <div class="bg-slate-800/50 backdrop-blur p-8 rounded-2xl border border-slate-700 hover:border-slate-500 transition">
+                    <h4 class="text-xl font-bold mb-2">Ultimate</h4>
+                    <div class="text-slate-400 text-sm mb-6">Automation & Growth</div>
+                    <div class="flex items-baseline mb-6">
+                        <span class="text-4xl font-extrabold">₹999</span>
+                        <span class="text-slate-400 ml-2">/mo</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-slate-300 text-sm">
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-brand-primaryLight"></i> Everything in Pro</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-brand-primaryLight"></i> <b>Table Reservations</b></li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-brand-primaryLight"></i> WhatsApp Reports</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-brand-primaryLight"></i> Staff Management</li>
+                    </ul>
+                    <a href="#" class="block w-full py-3 rounded-lg border border-slate-600 text-center font-semibold hover:bg-white hover:text-brand-dark transition">Choose Ultimate</a>
+                </div>
+
+            </div>
+            <p class="text-center mt-12 text-slate-500 text-sm">₹1999 one-time onboarding fee applies. No hidden charges.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-100 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <div class="flex items-center gap-2 mb-4 md:mb-0">
+                     <div class="w-10 h-10 text-brand-primary">
+                        <!-- Logo (Same as Header) -->
+                        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
+                            <path d="M10 70 Q 50 10, 90 70" />
+                            <circle cx="50" cy="25" r="8" fill="currentColor" stroke="none" />
+                            <line x1="10" y1="70" x2="90" y2="70" />
+                            <path d="M30 85 Q 40 95, 50 85 T 70 85" stroke-width="4" stroke-opacity="0.5" />
+                        </svg>
+                    </div>
+                    <span class="font-extrabold text-xl text-slate-900">Tap<span class="text-brand-primary">Ele</span></span>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:bg-brand-primary hover:text-white transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:bg-brand-primary hover:text-white transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:bg-brand-primary hover:text-white transition"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="border-t border-slate-100 pt-8 text-center text-slate-400 text-sm">
+                &copy; <span id="currentYear"></span> TapEle Systems. Proudly built for Indian Businesses.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Dynamic Year Script -->
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+
+</body>
+</html>
